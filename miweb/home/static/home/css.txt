@@ -1,0 +1,111 @@
+/* ======= CONTENEDOR DE CARDS ======= */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(6, 180px);
+    gap: 2.5rem;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* ======= CARDS ======= */
+.card {
+    height: 460px;
+    text-align: center;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+}
+
+/* Bloque fijo para el nombre del producto */
+.card-title-block {
+    height: 2.2rem; /* altura fija para alinear todas las cards */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 0.3rem;
+}
+
+.card-title {
+    font-weight: 700;
+    color: #6b2d5c;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Contenedor de marca y modelo centrado */
+.card .text-muted {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.5rem;
+}
+
+/* Contenedor para precio + botones */
+.card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: auto;
+    align-items: center;
+}
+
+.card-footer p.fw-bold {
+    color: #ff69b4;
+    font-size: 1rem;
+    margin: 0;
+    text-align: center;
+}
+
+/* Botones */
+.card-footer .btn-pastel {
+    font-size: 0.85rem;
+    width: 100%; /* opcional: ocupa todo el ancho */
+}
+
+/* Hover */
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 1200px) {
+    .cards-container {
+        grid-template-columns: repeat(4, 180px);
+    }
+}
+
+@media (max-width: 992px) {
+    .cards-container {
+        grid-template-columns: repeat(3, 180px);
+    }
+}
+
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 180px);
+    }
+}
+
+@media (max-width: 576px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+}

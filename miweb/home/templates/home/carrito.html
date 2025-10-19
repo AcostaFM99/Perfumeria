@@ -1,0 +1,48 @@
+{% extends "home/index.html" %}
+{% block title %}Tu carrito{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">🛒 Tu carrito</h2>
+
+    {% if items %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.producto.nombre }}</td>
+                        <td>${{ item.producto.precio }}</td>
+                        <td>
+                            <form method="POST" action="{% url 'actualizar_cantidad' item.id %}">
+                                {% csrf_token %}
+                                <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1" class="form-control" style="width: 80px;">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary mt-1">Actualizar</button>
+                            </form>
+                        </td>
+                        <td>${{ item.subtotal }}</td>
+                        <td>
+                            <a href="{% url 'eliminar_del_carrito' item.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="text-end">Total: ${{ total }}</h4>
+        <div class="text-end">
+            <a href="#" class="btn btn-success mt-3">Finalizar compra</a>
+        </div>
+    {% else %}
+        <p class="text-center">Tu carrito está vacío 🛍️</p>
+    {% endif %}
+</div>
+{% endblock %}

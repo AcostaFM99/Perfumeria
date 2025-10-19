@@ -1,0 +1,11 @@
+
+ACTIVAR ENTORNO VENV EN REMA PRINCIPAL
+.venv\Scripts\activate
+
+MIGRAR LOS PAQUETES Y LOS MODELOS
+python manage.py makemigrations
+python manage.py migrate
+
+
+para correr el servidor de manera local 
+python manage.py runserver

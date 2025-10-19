@@ -1,0 +1,13 @@
+1.agregar carrito
+
+2.guardar datos de la compra para hacer el envio
+
+3.fijarce a donde redirije mercado libre cuando se realiza la compra, cuando no se puede 
+realizar y cuando se tiene que esperar que se acredite el pago
+
+4.fijarce como automatizar la carga del envio de ser necesario 
+
+5.agregar una vista del perfiil del cliente donde se pueda modificar los datos y donde 
+aparezcan las compras realizadas, entregadas y pendientes por entregar, con el seguimiento del metodo de envio y de ser directo solo motrar pendiente al entregar 
+
+6.agregar en la vistas de admin todos los pedidos clasificando y ordenando por estado(pendiente a despacho, despachado) y el metodo de envio elejido por el cliente 

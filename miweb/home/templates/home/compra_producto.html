@@ -1,0 +1,123 @@
+{% extends "home/index.html" %}
+{% load static %}
+
+{% block title %}{{ producto.nombre }} | Perfumería Online{% endblock %}
+
+{% block content %}
+<div class="product-page-container">
+
+    <div class="product-detail-container">
+
+        <div class="product-carousel">
+
+            <!-- Imagen principal con flechas -->
+            <div class="carousel-main">
+                <img id="mainImage" 
+                     src="{% if producto.imagenes.all %}{{ producto.imagenes.all.0.imagen.url }}{% else %}{% static 'home/perfume1.jpg' %}{% endif %}" 
+                     alt="{{ producto.nombre }}" title="{{ producto.nombre }}">
+                <!-- Flechas de navegación -->
+                <button id="prevBtn" class="carousel-btn prev">&#10094;</button>
+                <button id="nextBtn" class="carousel-btn next">&#10095;</button>
+            </div>
+
+            <!-- Miniaturas centradas -->
+            <div class="carousel-thumbs-wrapper">
+                <div class="carousel-thumbs">
+                    {% for imagen in producto.imagenes.all %}
+                        <img src="{{ imagen.imagen.url }}" 
+                             class="thumb {% if forloop.first %}active{% endif %}" 
+                             data-index="{{ forloop.counter0 }}" 
+                             alt="Miniatura {{ forloop.counter }} de {{ producto.nombre }}" 
+                             title="{{ producto.nombre }}">
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="product-info">
+            <h2>{{ producto.nombre }}</h2>
+            <p class="brand-model">
+                Marca: {{ producto.marca }}{% if producto.modelo %} - Modelo: {{ producto.modelo }}{% endif %}
+            </p>
+
+            <div class="price">
+                {% if oferta %}
+                    <span class="old-price">${{ producto.valor_compra }}</span>
+                    <span class="current-price">${{ oferta.precio_oferta }}</span>
+                {% else %}
+                    <span class="current-price">${{ producto.precio }}</span>
+                {% endif %}
+            </div>
+
+            <p class="description">{{ producto.descripcion }}</p>
+
+            <div class="shipping-method mt-3">
+                <h5>Seleccione método de envío:</h5>
+                <form id="shippingForm">
+                    <label>
+                        <input type="radio" name="envio" value="correo" checked> Correo
+                    </label>
+                    <label>
+                        <input type="radio" name="envio" value="directo"> Envío directo
+                    </label>
+                </form>
+            </div>
+
+            <div class="product-footer mt-3">
+                {% if producto.cantidad > 0 %}
+                    <p class="stock available">Disponible</p>
+
+                    {% if request.session.usuario_id %}
+                        <div id="wallet_container" class="wallet-container mt-2"></div>
+                        <script src="https://sdk.mercadopago.com/js/v2"></script>
+                        <script>
+                            const mp = new MercadoPago("{{ public_key }}", { locale: "es-AR" });
+                            mp.bricks().create("wallet", "wallet_container", {
+                                initialization: { preferenceId: "{{ preference_id }}" },
+                                customization: { 
+                                    texts: { valueProp: 'smart_option' },
+                                    visual: { buttonBackground: 'default', borderRadius: '10px' }
+                                },
+                            });
+                        </script>
+                    {% else %}
+                        <a href="{% url 'registro' %}" class="btn btn-primary mt-3">
+                            Debe registrarse o iniciar sesión para comprar
+                        </a>
+                    {% endif %}
+
+                {% else %}
+                    <p class="stock soldout">Agotado</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const mainImage = document.getElementById("mainImage");
+    const thumbs = document.querySelectorAll(".carousel-thumbs .thumb");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    if (thumbs.length > 0) updateImage(0);
+
+    function updateImage(index) {
+        mainImage.src = thumbs[index].src;
+        thumbs.forEach(t => t.classList.remove("active"));
+        thumbs[index].classList.add("active");
+        currentIndex = index;
+    }
+
+    thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => updateImage(index)));
+
+    prevBtn.addEventListener("click", () => updateImage((currentIndex - 1 + thumbs.length) % thumbs.length));
+    nextBtn.addEventListener("click", () => updateImage((currentIndex + 1) % thumbs.length));
+</script>
+{% endblock %}
